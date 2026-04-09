@@ -67,6 +67,10 @@ contract Deploy is Script {
         pm.fundTreasury(10_000 * 1e6);
         console.log("Treasury funded: 10,000 USDC");
 
+        // 8. Seed SpotMarket with 50,000 USDC for sell payouts
+        usdc.mint(address(spot), 50_000 * 1e6);
+        console.log("SpotMarket seeded: 50,000 USDC");
+
         vm.stopBroadcast();
 
         console.log("\n=== DEPLOYED ADDRESSES ===");

@@ -219,6 +219,7 @@ contract PositionManager is ReentrancyGuard, Ownable {
         if (pnl >= 0) {
             uint256 profit = uint256(pnl);
             uint256 payout = collateral + profit - fee;
+            require(usdc.balanceOf(address(this)) >= payout + fee, "PM: insufficient treasury");
             // Fee to LP
             usdc.approve(address(liquidityPool), fee);
             liquidityPool.receiveFees(fee);
